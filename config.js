@@ -79,6 +79,14 @@ window.SITE_CONFIG = {
       code: "", // 未提携
     },
 
+    // 引越しの記事（/articles/hikkoshi-kotei-hi/）用の枠。アクセストレードでズバット引越し比較を申請予定（2026-12-07）。
+    // 承認後に ASP発行コードを原文のまま入れ、affiliateTracking の "moving" も埋める。code が空の間は表示されない。
+    moving: {
+      heading: "",
+      body: "",
+      code: "", // 未提携
+    },
+
     housing: {
       heading: "住宅ローンは、残高が多いほど見直しの効果が大きい費目です",
       body: "借り換えの試算は無料でできます。残高・残期間・金利差の条件しだいで総返済額が変わります。",
@@ -194,4 +202,6 @@ window.SITE_CONFIG.affiliateTracking = {
   // 住宅ローン借り換え（未提携・code が空の間は表示されない）。提携したら merchant と affiliate_program を埋める。
   // 空のまま code を入れると tests/affiliate-tracking-coverage.test.js が失敗して気づける。
   "mortgage-refinance": { merchant: "", affiliate_program: "" },
+  // 引越し一括見積もり（未提携・code が空の間は表示されない）。承認後に merchant と affiliate_program を埋める。
+  moving: { merchant: "", affiliate_program: "" },
 };
