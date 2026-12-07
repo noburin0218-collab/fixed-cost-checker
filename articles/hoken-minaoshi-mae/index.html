@@ -298,6 +298,8 @@
         相談そのものが目的ではありません。
       </p>
 
+      <div id="ad-slot-insurance"></div>
+
       <div class="to-diagnosis">
         <p class="section-label section-label--cta">保険料が家計の中でどれくらいを占めているか</p>
         <p>
@@ -394,6 +396,24 @@
     </div>
   </footer>
 
+  <script>
+    // 広告は config.js の affiliates.insurance（保険マンモス）のコードをそのまま使う（ASP発行コードは無改変）。
+    // 見出し・説明は記事の文脈に合わせてここで持つ。「右側の項目」が残った読者向けの1枠だけ。
+    (function () {
+      var cfg = (window.SITE_CONFIG && window.SITE_CONFIG.affiliates && window.SITE_CONFIG.affiliates.insurance) || null;
+      var slot = document.getElementById("ad-slot-insurance");
+      if (!cfg || !cfg.code || !slot) return;
+      slot.innerHTML =
+        '<div class="ad-card" data-ad-slot="insurance">' +
+        '<span class="ad-tag">広告</span>' +
+        '<p class="ad-card__heading">右側の項目が判断の分かれ目になったら</p>' +
+        '<p class="ad-card__body">公的保障との関係や、解約・切り替えの影響は、無料の保険相談で確認できます。' +
+        'その場で契約せず、提案は持ち帰って比べてください。ほかの相談窓口と比べたい場合は' +
+        '<a href="/articles/hoken-sodan-hikaku/">保険相談サービス3社を比べる</a>をご覧ください。</p>' +
+        '<p class="ad-card__link">' + cfg.code + "</p>" +
+        "</div>";
+    })();
+  </script>
   <script src="/articles.js"></script>
   <script>document.getElementById("year").textContent = String(new Date().getFullYear());</script>
 </body>

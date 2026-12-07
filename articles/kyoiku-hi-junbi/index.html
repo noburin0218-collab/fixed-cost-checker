@@ -264,6 +264,8 @@
         </p>
       </div>
 
+      <div id="ad-slot-savings"></div>
+
       <h2>やらないほうがよい進め方</h2>
       <div class="table-scroll">
         <table>
@@ -365,6 +367,23 @@
     </div>
   </footer>
 
+  <script>
+    // 広告は config.js の貯蓄相談枠（savingsAdvisor）のコードをそのまま使う（ASP発行コードは無改変）。
+    // 見出し・説明は記事の文脈に合わせてここで持つ。手順5の4で判断できない点が残った読者向けの1枠だけ。
+    (function () {
+      var cfg = (window.SITE_CONFIG && window.SITE_CONFIG.savingsAdvisor) || null;
+      var slot = document.getElementById("ad-slot-savings");
+      if (!cfg || !cfg.code || !slot) return;
+      slot.innerHTML =
+        '<div class="ad-card" data-ad-slot="savings">' +
+        '<span class="ad-tag">広告</span>' +
+        '<p class="ad-card__heading">手順5まで進めても決められないとき</p>' +
+        '<p class="ad-card__body">時期ごとの不足額や貯め方の見通しは、貯蓄の無料相談で確認できます。' +
+        'その場で契約せず、提案された商品は上の3点で比べてから決めてください。</p>' +
+        '<p class="ad-card__link">' + cfg.code + "</p>" +
+        "</div>";
+    })();
+  </script>
   <script src="/articles.js"></script>
   <script>document.getElementById("year").textContent = String(new Date().getFullYear());</script>
 </body>
