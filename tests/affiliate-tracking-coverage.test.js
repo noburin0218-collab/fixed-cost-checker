@@ -36,6 +36,7 @@ const articleSlotOwner = {
   "fire-insurance": () => cfg.affiliates.fireInsurance,
   "city-gas": () => cfg.affiliates.cityGas,
   "mortgage-refinance": () => cfg.affiliates.mortgageRefinance,
+  moving: () => cfg.affiliates.moving,
 };
 
 // 広告として表示され得るslotの一覧を組み立てる。

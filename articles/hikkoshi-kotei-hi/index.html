@@ -145,7 +145,18 @@
           <strong>電力会社</strong>：引っ越し先で契約する会社を選べます。
           切り替えの注意点は<a href="/articles/denryoku-kirikae-demerit/">電力会社の切り替えにデメリットは？</a>を参照してください。
         </li>
+        <li>
+          <strong>引越し業者</strong>：料金は時期・荷物の量・距離で変わります。
+          1社だけで決めず、同じ条件で複数社の見積もりを並べてから選ぶと、比べる基準ができます。
+        </li>
       </ul>
+
+      <!--
+        広告枠（引越しの見積もり）。config.js の affiliates.moving が未設定の間は何も表示しない。
+        設置する場合は、案件の説明文で「一例」「ほかの方法でも見積もりは取れる」と明示すること。
+        報酬額は順位・推奨に使わない。
+      -->
+      <div id="ad-slot-moving"></div>
 
       <h3>退去の前に確認すること</h3>
       <ul>
@@ -292,6 +303,22 @@
     </div>
   </footer>
 
+  <script>
+    // 広告フック：config.js の affiliates.moving が未設定の間は、何も表示しない。
+    // ASP発行コードは無改変で差し込む。
+    (function () {
+      var cfg = (window.SITE_CONFIG && window.SITE_CONFIG.affiliates && window.SITE_CONFIG.affiliates.moving) || null;
+      var slot = document.getElementById("ad-slot-moving");
+      if (!cfg || !cfg.code || !slot) return;
+      slot.innerHTML =
+        '<div class="ad-card" data-ad-slot="moving">' +
+        '<span class="ad-tag">広告</span>' +
+        (cfg.heading ? '<p class="ad-card__heading">' + cfg.heading + "</p>" : "") +
+        (cfg.body ? '<p class="ad-card__body">' + cfg.body + "</p>" : "") +
+        '<p class="ad-card__link">' + cfg.code + "</p>" +
+        "</div>";
+    })();
+  </script>
   <script src="/articles.js"></script>
   <script>document.getElementById("year").textContent = String(new Date().getFullYear());</script>
 </body>
